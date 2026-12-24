@@ -9,6 +9,7 @@ com/example/customer/controller/CustomerController.class
 com/example/customer/CustomerApplication.class
 com/example/customer/exception/DuplicateCustomerException.class
 com/example/customer/service/impl/CustomerServiceImpl.class
+com/example/customer/exception/CustomerServiceUnavailableException.class
 com/example/customer/exception/ValidationExceptionHandler.class
 com/example/customer/dto/response/CustomerResponse.class
 com/example/customer/exception/CustomerNotFoundException.class

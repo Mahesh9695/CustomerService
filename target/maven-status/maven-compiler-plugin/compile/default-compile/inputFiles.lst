@@ -6,6 +6,7 @@
 /Users/maheshemmadishetty/Downloads/IntelliJProjects/Microservices_practice/CustomerService/src/main/java/com/example/customer/dto/response/CustomerResponse.java
 /Users/maheshemmadishetty/Downloads/IntelliJProjects/Microservices_practice/CustomerService/src/main/java/com/example/customer/entity/Customer.java
 /Users/maheshemmadishetty/Downloads/IntelliJProjects/Microservices_practice/CustomerService/src/main/java/com/example/customer/exception/CustomerNotFoundException.java
+/Users/maheshemmadishetty/Downloads/IntelliJProjects/Microservices_practice/CustomerService/src/main/java/com/example/customer/exception/CustomerServiceUnavailableException.java
 /Users/maheshemmadishetty/Downloads/IntelliJProjects/Microservices_practice/CustomerService/src/main/java/com/example/customer/exception/DuplicateCustomerException.java
 /Users/maheshemmadishetty/Downloads/IntelliJProjects/Microservices_practice/CustomerService/src/main/java/com/example/customer/exception/ErrorResponse.java
 /Users/maheshemmadishetty/Downloads/IntelliJProjects/Microservices_practice/CustomerService/src/main/java/com/example/customer/exception/GlobalExceptionHandler.java
