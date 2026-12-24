@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <Property name="defaultLevel">${env:LOG_LEVEL:-INFO}</Property>
+    </Properties>
+    <Appenders>
+        <SpringProfile name="local">
+            <Console name="ConsoleLocal" target="SYSTEM_OUT">
+                <PatternLayout
+                        pattern="%highlight{%d{HH:mm:ss.SSS} %-5level [%t] [%X{correlationId}] %c{1.} - %msg}{FATAL=bright red, ERROR=bright red, WARN=bright yellow, INFO=bright green, DEBUG=bright cyan, TRACE=bright black}%n%throwable"/>
+            </Console>
+        </SpringProfile>
+        <SpringProfile name="sit">
+            <Console name="ConsoleSit" target="SYSTEM_OUT">
+                <JsonTemplateLayout eventTemplateUri="classpath:log4j2-event-template.json">
+                    <EventTemplateAdditionalField key="applicationName" value="customer-service"/>
+                    <EventTemplateAdditionalField key="environment" value="sit"/>
+                </JsonTemplateLayout>
+            </Console>
+        </SpringProfile>
+        <SpringProfile name="qa">
+            <Console name="ConsoleQa" target="SYSTEM_OUT">
+                <JsonTemplateLayout eventTemplateUri="classpath:log4j2-event-template.json">
+                    <EventTemplateAdditionalField key="applicationName" value="customer-service"/>
+                    <EventTemplateAdditionalField key="environment" value="qa"/>
+                </JsonTemplateLayout>
+            </Console>
+        </SpringProfile>
+        <SpringProfile name="uat">
+            <Console name="ConsoleUat" target="SYSTEM_OUT">
+                <JsonTemplateLayout eventTemplateUri="classpath:log4j2-event-template.json">
+                    <EventTemplateAdditionalField key="applicationName" value="customer-service"/>
+                    <EventTemplateAdditionalField key="environment" value="uat"/>
+                </JsonTemplateLayout>
+            </Console>
+        </SpringProfile>
+    </Appenders>
+    <Loggers>
+        <Logger name="com.example.customer" level="${env:CUSTOMER_LOG_LEVEL:-${defaultLevel}}"/>
+        <Logger name="org.springframework" level="${env:SPRING_LOG_LEVEL:-WARN}"/>
+        <SpringProfile name="local">
+            <Root level="${defaultLevel}">
+                <AppenderRef ref="ConsoleLocal"/>
+            </Root>
+        </SpringProfile>
+        <SpringProfile name="sit">
+            <Root level="${defaultLevel}">
+                <AppenderRef ref="ConsoleSit"/>
+            </Root>
+        </SpringProfile>
+        <SpringProfile name="qa">
+            <Root level="${defaultLevel}">
+                <AppenderRef ref="ConsoleQa"/>
+            </Root>
+        </SpringProfile>
+        <SpringProfile name="uat">
+            <Root level="${defaultLevel}">
+                <AppenderRef ref="ConsoleUat"/>
+            </Root>
+        </SpringProfile>
+    </Loggers>
+</Configuration>
